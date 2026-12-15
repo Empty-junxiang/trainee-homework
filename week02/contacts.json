@@ -1,0 +1,10 @@
+[
+    {"name": "张三", "department": "市场部", "phone": "13800000001"},
+    {"name": "李四", "department": "技术部", "phone": "13800000002"},
+    {"name": "王五", "department": "市场部", "phone": "13800000003"},
+    {"name": "赵六", "department": "财务部", "phone": "13800000004"},
+    {"name": "钱七", "department": "技术部", "phone": "13800000005"},
+    {"name": "孙八", "department": "技术部", "phone": "13800000006"},
+    {"name": "周九", "department": "市场部", "phone": "13800000007"},
+    {"name": "吴十", "department": "人事部", "phone": "13800000008"}
+]
