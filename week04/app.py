@@ -27,11 +27,20 @@ def todos():
         finally:
             conn.close()
         return jsonify(row_to_dict(row)), 201
+    q = request.args.get('q')
     conn = get_conn()
     try:
-        rows = conn.execute('select * from todos').fetchall()
+        if q is not None:
+            rows = conn.execute(
+                'select * from todos where title like ?',
+                ('%' + q + '%',)
+            ).fetchall()
+        else:
+            rows = conn.execute('select * from todos').fetchall()
     finally:
         conn.close()
+    if q is not None and len(rows) == 0:
+        return jsonify({'error': 'no match'}), 404
     return jsonify([row_to_dict(r) for r in rows]), 200
 
 if __name__ == '__main__':
