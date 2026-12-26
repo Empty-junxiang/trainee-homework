@@ -30,9 +30,7 @@
 sudo apt install -y python3-flask
 ```
 
-装的是 Flask 3.1.3。检查版本时有一条黄色的 `DeprecationWarning`，不影响运行：
-
-![flask版本](flask版本.png)
+装的是 Flask 3.1.3。检查版本时有一条黄色的 `DeprecationWarning`，不影响运行。
 
 ## 它现在能做什么
 
@@ -63,9 +61,7 @@ sudo apt install -y python3-flask
 curl -i http://127.0.0.1:8000/todos
 ```
 
-返回 `200 OK` 和全部待办的 JSON 列表：
-
-![启动与查询](启动与查询.png)
+返回 `200 OK` 和全部待办的 JSON 列表。
 
 ## 用 curl 调用接口
 
@@ -88,9 +84,7 @@ curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" 
 curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" -d '{}'
 ```
 
-第一条返回 `{"error": "bad json"}`，第二条返回 `{"error": "title required"}`。运行结果：
-
-![新增与400测试](新增与400测试.png)
+第一条返回 `{"error": "bad json"}`，第二条返回 `{"error": "title required"}`。
 
 ### 2. 按关键词搜索
 
@@ -110,22 +104,12 @@ curl -i -G http://127.0.0.1:8000/todos --data-urlencode "q=不存在"
 {"error": "no match"}
 ```
 
-再查一次全部，能看到刚才 POST 进去的记录还在：
-
-![搜索与重启后查询](搜索与重启后查询.png)
+再查一次全部，能看到刚才 POST 进去的记录还在。
 
 POST 里调用了 `conn.commit()`，数据写进了 `todos.db`。把服务停掉再启动，这些记录也还在。
 
 ## 开发过程中遇到的问题
 
 1. `db.py` 是从聊天窗口复制过来的，函数体前面的空格全没了，运行时报 `IndentationError`。后来把缩进补成 4 个空格，`for` 里的语句补成 8 个空格，才跑起来。
-2. `if __name__ == '__main__':` 里混进了网页复制带出来的零宽字符，字符串对不上。运行 `python3 app.py` 什么也不打印、也不报错，来回改了好几次：
-
-   ![app.py没反应](app.py没反应.png)
-
-   后来把这一行删掉手敲，服务才正常起来。
-3. 第一次保存 `.gitignore` 时文件名多打出了几个字符，目录里出现两个近似文件：
-
-   ![gitignore多了一份](gitignore多了一份.png)
-
-   删掉多余的那个就行。
+2. `if __name__ == '__main__':` 里混进了网页复制带出来的零宽字符，字符串对不上。运行 `python3 app.py` 什么也不打印、也不报错，来回改了好几次。后来把这一行删掉手敲，服务才正常起来。
+3. 第一次保存 `.gitignore` 时文件名多打出了几个字符，目录里出现两个近似文件，删掉多余的那个就行。
