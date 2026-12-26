@@ -32,7 +32,7 @@ sudo apt install -y python3-flask
 
 装的是 Flask 3.1.3。检查版本时有一条黄色的 `DeprecationWarning`，不影响运行：
 
-![flask版本](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/flask%E7%89%88%E6%9C%AC.png)
+![flask版本](images/flask版本.png)
 
 ## 它现在能做什么
 
@@ -65,7 +65,7 @@ curl -i http://127.0.0.1:8000/todos
 
 返回 `200 OK` 和全部待办的 JSON 列表：
 
-![启动与查询](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/%E5%90%AF%E5%8A%A8%E4%B8%8E%E6%9F%A5%E8%AF%A2.png)
+![启动与查询](images/启动与查询.png)
 
 ## 用 curl 调用接口
 
@@ -90,7 +90,7 @@ curl -i -X POST http://127.0.0.1:8000/todos -H "Content-Type: application/json" 
 
 第一条返回 `{"error": "bad json"}`，第二条返回 `{"error": "title required"}`。运行结果：
 
-![新增与400测试](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/%E6%96%B0%E5%A2%9E%E4%B8%8E400%E6%B5%8B%E8%AF%95.png)
+![新增与400测试](images/新增与400测试.png)
 
 ### 2. 按关键词搜索
 
@@ -112,7 +112,7 @@ curl -i -G http://127.0.0.1:8000/todos --data-urlencode "q=不存在"
 
 再查一次全部，能看到刚才 POST 进去的记录还在：
 
-![搜索与重启后查询](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/%E6%90%9C%E7%B4%A2%E4%B8%8E%E9%87%8D%E5%90%AF%E5%90%8E%E6%9F%A5%E8%AF%A2.png)
+![搜索与重启后查询](images/搜索与重启后查询.png)
 
 POST 里调用了 `conn.commit()`，数据写进了 `todos.db`。把服务停掉再启动，这些记录也还在。
 
@@ -121,11 +121,11 @@ POST 里调用了 `conn.commit()`，数据写进了 `todos.db`。把服务停掉
 1. `db.py` 是从聊天窗口复制过来的，函数体前面的空格全没了，运行时报 `IndentationError`。后来把缩进补成 4 个空格，`for` 里的语句补成 8 个空格，才跑起来。
 2. `if __name__ == '__main__':` 里混进了网页复制带出来的零宽字符，字符串对不上。运行 `python3 app.py` 什么也不打印、也不报错，来回改了好几次：
 
-![app.py没反应](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/app.py%E6%B2%A1%E5%8F%8D%E5%BA%94.png)
+![app.py没反应](images/app.py没反应.png)
 
 后来把这一行删掉手敲，服务才正常起来。
 3. 第一次保存 `.gitignore` 时文件名多打出了几个字符，目录里出现两个近似文件：
 
-![gitignore多了一份](https://raw.githubusercontent.com/Empty-junxiang/trainee-homework/dd08667/week04/gitignore%E5%A4%9A%E4%BA%86%E4%B8%80%E4%BB%BD.png)
+![gitignore多了一份](images/gitignore多了一份.png)
 
 删掉多余的那个就行。
